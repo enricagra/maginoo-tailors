@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17202b">
+  <meta name="description" content="True bespoke suits, hand-finished Barong Tagalogs, and handcrafted leather footwear at Maginoo Tailors in Santolan, Pasig City.">
+  <title>Maginoo Tailors — Honoring Tradition, Tailored for Today</title>
+  <style>
+    :root {
+      --ink: #30271f;
+      --navy: #17202b;
+      --paper: #f8f5f0;
+      --cream: #eee8dd;
+      --gold: #b89758;
+      --muted: #746b61;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .container { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      margin-top: 0;
+    }
+    h1 { font-size: clamp(3.2rem, 6.5vw, 6.8rem); line-height: .92; letter-spacing: -.045em; }
+    h2 { font-size: clamp(2.2rem, 4.5vw, 4.2rem); line-height: 1.02; letter-spacing: -.035em; }
+    .display-italic { font-style: italic; }
+    .gold { color: var(--gold); }
+
+    /* Tailor's Tape Scroll Progress */
+    .scroll-tape {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--gold);
+      z-index: 100;
+      transition: width 0.1s linear;
+    }
+
+    /* Header */
+    .header {
+      position: fixed;
+      z-index: 50;
+      inset: 0 0 auto;
+      height: 78px;
+      border-bottom: 1px solid rgba(17, 22, 31, .1);
+      background: rgba(248, 245, 240, .96);
+      backdrop-filter: blur(14px);
+    }
+    .nav { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 42px; height: 42px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--ink); color: var(--paper);
+      font-family: Georgia, "Times New Roman", serif; font-size: 1.35rem;
+    }
+    .brand-name { display: flex; flex-direction: column; line-height: 1; }
+    .brand-name strong { font-size: 1rem; letter-spacing: .26em; }
+    .brand-name span { margin-top: 5px; color: var(--muted); font-size: .58rem; letter-spacing: .38em; }
+    .nav-links { display: flex; gap: 28px; font-size: .86rem; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta, .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 46px; padding: 0 22px;
+      border: 1px solid var(--ink); border-radius: 2px;
+      background: var(--ink); color: #fff;
+      font-size: .82rem; font-weight: 600; transition: opacity .2s;
+    }
+    .nav-cta:hover, .button:hover { opacity: .88; }
+    .button.outline { background: transparent; color: var(--ink); }
+
+    /* Hero */
+    .hero {
+      min-height: 740px; padding: 140px 0 70px;
+      display: grid; align-items: center;
+      position: relative;
+      isolation: isolate;
+      color: var(--paper);
+      background: var(--navy);
+    }
+    .hero::before {
+      position: absolute; z-index: -1; inset: 0;
+      content: ""; background: linear-gradient(90deg, rgba(16, 23, 31, .88) 0%, rgba(16, 23, 31, .65) 48%, rgba(16, 23, 31, .18) 100%);
+    }
+    .hero > .container { position: relative; z-index: 1; }
+    .hero-grid {
+      display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(340px, .9fr);
+      align-items: center; gap: 56px;
+    }
+    .hero-copy h1 { max-width: 760px; margin: 16px 0 24px; }
+    .hero-copy .eyebrow { color: var(--gold); }
+    .hero-lead { max-width: 540px; color: rgba(248, 245, 240, .82); font-size: 1.08rem; line-height: 1.7; }
+    .hero .button { border-color: var(--gold); background: var(--gold); color: var(--navy); }
+    .hero .button.outline { border-color: rgba(248,245,240,.7); background: transparent; color: var(--paper); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .hero-art {
+      position: absolute; z-index: -2; inset: 0;
+      overflow: hidden; background: var(--navy);
+    }
+    .hero-art img { width: 100%; height: 100%; object-fit: cover; object-position: center 28%; opacity: .78; }
+    .hero-art img:first-child {
+      position: absolute; top: 0; right: 0;
+      width: auto; max-width: none; height: 100%;
+      object-fit: contain; object-position: right center;
+    }
+    .hero-art .hero-detail {
+      position: absolute; right: 7%; bottom: 12%; width: min(19vw, 240px); height: 34%;
+      border: 5px solid var(--paper); object-fit: cover; opacity: 1;
+      box-shadow: 0 16px 40px rgba(0,0,0,.24);
+    }
+    /* Sections */
+    section { scroll-margin-top: 78px; }
+    .manifesto, .lookbook, .faq { padding: 100px 0; }
+    .manifesto-grid {
+      display: grid; grid-template-columns: .75fr 1.25fr; gap: 60px;
+      border-top: 1px solid rgba(17, 22, 31, .14); padding-top: 36px;
+    }
+    .manifesto-copy { max-width: 62ch; color: var(--muted); font-size: 1.05rem; line-height: 1.8; }
+    .manifesto-copy p { margin-top: 0; }
+    .founder { padding: 100px 0; }
+    .founder-grid { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: 64px; }
+    .founder-art {
+      position: relative; display: grid; place-items: center;
+      width: min(100%, 360px); aspect-ratio: 1; margin-inline: auto;
+      overflow: hidden; background: var(--cream);
+    }
+    .founder-art img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+    .founder-copy p, .heritage-copy p { color: var(--muted); font-size: 1rem; line-height: 1.85; }
+    .heritage { padding: 100px 0; background: var(--cream); }
+    .heritage-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 60px; }
+    .heritage-copy { max-width: 70ch; }
+
+    /* Services */
+    .services { padding: 100px 0; background: var(--navy); color: var(--paper); }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 48px; }
+    .section-head h2 { max-width: 680px; margin: 0; }
+    .section-head > p { max-width: 400px; color: var(--muted); line-height: 1.6; margin: 0; }
+    .services .section-head > p { color: rgba(250, 248, 243, .65); }
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .service { overflow: hidden; border: 1px solid rgba(248, 245, 240, .17); background: rgba(255,255,255,.025); }
+    .service-art { aspect-ratio: 4/3; overflow: hidden; background: var(--ink); }
+    .service-art img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+    .service:hover .service-art img { transform: scale(1.04); }
+    .service-copy { padding: 28px; }
+    .service-number { color: var(--gold); font-size: .7rem; letter-spacing: .18em; }
+    .service h3 { font-size: 1.65rem; margin: 18px 0 12px; }
+    .service p { max-width: 500px; color: rgba(250, 248, 243, .68); line-height: 1.7; margin: 0; }
+
+    /* Lookbook */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .filter {
+      padding: 9px 18px; border: 1px solid rgba(17, 22, 31, .18);
+      border-radius: 999px; background: transparent; cursor: pointer;
+      font-family: inherit; font-size: .84rem; transition: all .2s;
+    }
+    .filter.active, .filter:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+    .gallery.slideshow { grid-template-columns: minmax(0, 560px); justify-content: center; }
+    .gallery.slideshow .work { display: none; }
+    .gallery.slideshow .work.current-slide { display: block; animation: lookbook-slide-in .45s ease both; }
+    .lookbook-controls {
+      display: none; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: 12px; margin-top: 24px;
+    }
+    .lookbook-controls.active { display: flex; }
+    .lookbook-controls button {
+      min-height: 40px; padding: 0 16px; border: 1px solid var(--ink);
+      border-radius: 2px; background: transparent; color: var(--ink);
+      font: inherit; font-size: .82rem; cursor: pointer;
+    }
+    .lookbook-controls button:hover { background: var(--navy); color: var(--paper); }
+    .lookbook-status { min-width: 64px; text-align: center; color: var(--muted); font-size: .82rem; }
+    @keyframes lookbook-slide-in {
+      from { opacity: 0; transform: scale(.985); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .gallery.slideshow .work.current-slide { animation: none; }
+    }
+    .work { border: 0; padding: 0; background: transparent; text-align: left; cursor: pointer; }
+    .work.hidden { display: none; }
+    .work-art { position: relative; aspect-ratio: 4/5; overflow: hidden; background: var(--cream); border-radius: 2px; }
+    .work-art img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+    .work-fallback {
+      width: 100%; height: 100%; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; padding: 20px; text-align: center;
+      background: var(--cream); color: var(--muted); font-size: .82rem;
+    }
+    .work-fallback[hidden] { display: none; }
+    .work:hover .work-art img { transform: scale(1.04); }
+    .work-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 2px 4px; }
+    .work-caption h3 { margin: 0; font-size: 1.22rem; }
+    .work-caption span { color: var(--muted); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; }
+
+    /* Katha by Maginoo */
+    .katha { padding: 100px 0; background: var(--cream); }
+    .katha-story {
+      display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 60px;
+      padding-bottom: 64px; border-bottom: 1px solid rgba(17, 22, 31, .14);
+    }
+    .katha-copy h2 { max-width: 620px; margin: 12px 0 22px; }
+    .katha-copy > p { max-width: 58ch; color: var(--muted); font-size: 1.05rem; line-height: 1.8; }
+    .katha-art {
+      display: grid; grid-template-columns: 1.15fr .85fr; gap: 12px;
+      min-height: 480px;
+    }
+    .katha-art img {
+      width: 100%; height: 100%; object-fit: cover; border-radius: 2px;
+      background: var(--paper);
+    }
+    .katha-art-main { min-height: 480px; }
+    .katha-art-detail { min-height: 480px; }
+    .katha-styles-head { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin: 64px 0 28px; }
+    .katha-styles-head h3 { margin: 0; font-size: clamp(2rem, 3.5vw, 3.2rem); }
+    .katha-styles-head p { max-width: 380px; color: var(--muted); line-height: 1.6; margin: 0; }
+    .katha-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .katha-card { background: var(--paper); border: 1px solid rgba(17, 22, 31, .12); }
+    .katha-card-art { position: relative; aspect-ratio: 4/5; overflow: hidden; background: var(--cream); }
+    .katha-card-art img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      transition: transform .55s ease;
+    }
+    .katha-card:hover .katha-card-art img { transform: scale(1.04); }
+    .katha-card-copy { padding: 24px; }
+    .katha-card-copy h3 { margin: 0 0 10px; font-size: 1.45rem; }
+    .katha-card-copy p { min-height: 74px; color: var(--muted); line-height: 1.65; margin: 0 0 18px; }
+    .katha-link { display: inline-flex; align-items: center; min-height: 38px; color: var(--ink); font-size: .78rem; font-weight: 600; border-bottom: 1px solid var(--gold); }
+    .katha-link:hover { color: var(--gold); }
+    .katha-callout {
+      display: flex; justify-content: space-between; align-items: center; gap: 32px;
+      margin-top: 44px; padding: 28px 32px;
+      border: 1px solid rgba(17, 22, 31, .14); background: var(--paper);
+    }
+    .katha-callout p { max-width: 620px; margin: 0; color: var(--muted); line-height: 1.7; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(9, 12, 18, 0.94);
+      display: none; place-items: center; padding: 24px;
+    }
+    .lightbox.open { display: grid; }
+    .lightbox-inner { position: relative; max-width: 820px; width: 100%; text-align: center; }
+    .lightbox-inner img { max-height: 78vh; width: auto; margin: 0 auto; border-radius: 2px; }
+    .lightbox-caption { color: var(--paper); margin-top: 14px; font-family: Georgia, serif; font-size: 1.3rem; }
+    .lightbox-close {
+      position: fixed; top: 24px; right: 28px;
+      background: transparent; border: 1px solid rgba(255,255,255,.3); color: #fff;
+      width: 42px; height: 42px; border-radius: 50%; font-size: 1.4rem; cursor: pointer;
+    }
+
+    /* Process */
+    .process { padding: 100px 0; background: var(--cream); }
+    .process-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px;
+      margin-top: 48px; padding-top: 32px; border-top: 1px solid rgba(17, 22, 31, .15);
+    }
+    .step-number { color: var(--gold); font-family: Georgia, serif; font-size: 3rem; line-height: 1; margin-bottom: 16px; }
+    .step h3 { font-size: 1.4rem; margin-bottom: 10px; }
+    .step p { color: var(--muted); font-size: .92rem; line-height: 1.7; margin: 0; }
+    .contact-grid { grid-template-columns: .8fr 1.2fr; }
+    .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .contact-form label { display: grid; gap: 7px; color: rgba(248,245,240,.78); font-size: .78rem; letter-spacing: .05em; }
+    .contact-form input, .contact-form select {
+      width: 100%; min-height: 48px; padding: 12px 14px;
+      border: 1px solid rgba(248,245,240,.26); border-radius: 2px;
+      background: rgba(255,255,255,.06); color: #fff; font: inherit;
+    }
+    .contact-form select option { color: var(--ink); }
+    .contact-form input::placeholder { color: rgba(248,245,240,.52); }
+    .contact-form .form-wide { grid-column: 1 / -1; }
+    .contact-form button { justify-self: start; cursor: pointer; border-color: var(--gold); background: var(--gold); color: var(--navy); }
+    .form-note { grid-column: 1 / -1; margin: 0; color: rgba(248,245,240,.6); font-size: .78rem; line-height: 1.5; }
+
+    /* FAQ */
+    .faq-grid { display: grid; grid-template-columns: .75fr 1.25fr; gap: 64px; }
+    .faq-item { border-top: 1px solid rgba(17, 22, 31, .16); }
+    .faq-item:last-child { border-bottom: 1px solid rgba(17, 22, 31, .16); }
+    .faq-trigger {
+      width: 100%; padding: 24px 0;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      border: 0; background: transparent; color: var(--ink);
+      text-align: left; cursor: pointer; font-family: Georgia, serif; font-size: 1.35rem;
+    }
+    .faq-icon { font-family: sans-serif; font-size: 1.4rem; transition: transform .25s ease; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height .3s ease; }
+    .faq-answer p { max-width: 65ch; margin: 0 0 24px; color: var(--muted); line-height: 1.7; }
+    .faq-item.open .faq-answer { max-height: 280px; }
+
+    /* Contact & Footer */
+    .contact { padding: 84px 0; background: var(--navy); color: #fff; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 60px; }
+    .contact h2 { margin: 8px 0 0; }
+    .contact-details {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 28px 36px;
+      padding-top: 24px; border-top: 1px solid rgba(250, 248, 243, .18);
+    }
+    .contact-details strong { display: block; margin-bottom: 6px; color: var(--gold); font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; }
+    .contact-details p, .contact-details a { margin: 0; color: #f7f5ef; font-size: .92rem; line-height: 1.5; }
+    .contact-details a:hover { text-decoration: underline; }
+    footer { padding: 28px 0; background: #090c12; color: #d9d7cf; }
+    .footer-grid { display: flex; justify-content: space-between; align-items: center; font-size: .8rem; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .container { width: calc(100% - 32px); }
+      .nav-links { display: none; }
+      .nav-cta { display: inline-flex; min-height: 40px; padding: 0 16px; font-size: .78rem; }
+      .hero { padding-top: 120px; background: var(--navy); }
+      .hero-grid, .manifesto-grid, .faq-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .founder-grid, .heritage-grid { grid-template-columns: 1fr; gap: 36px; }
+      .katha-story { grid-template-columns: 1fr; gap: 36px; }
+      .katha-grid { grid-template-columns: 1fr 1fr; }
+      .katha-styles-head { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .service-grid { grid-template-columns: 1fr 1fr; }
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-art { max-height: none; }
+      .hero-art img:first-child {
+        width: 100%; height: 100%; object-fit: cover; object-position: center;
+        opacity: .38;
+      }
+      .section-head { flex-direction: column; align-items: flex-start; gap: 16px; }
+    }
+    @media (max-width: 600px) {
+      .container { width: calc(100% - 28px); }
+      .header { height: 68px; }
+      .hero { padding: 104px 0 54px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-art .hero-detail { right: 5%; bottom: 8%; width: 27%; height: 30%; border-width: 3px; }
+      .hero-actions { flex-direction: column; }
+      .button { width: 100%; }
+      .manifesto, .lookbook, .faq, .process, .services, .founder, .heritage { padding: 68px 0; }
+      .service-grid { grid-template-columns: 1fr; }
+      .service-copy { padding: 24px; }
+      .founder-art { width: min(100%, 320px); }
+      .katha { padding: 68px 0; }
+      .katha-grid { grid-template-columns: 1fr; }
+      .katha-art { min-height: 380px; }
+      .katha-art-main, .katha-art-detail { min-height: 380px; }
+      .katha-callout { align-items: flex-start; flex-direction: column; padding: 24px; }
+      .katha-callout .button { width: 100%; }
+      .process-grid, .contact-details, .contact-form { grid-template-columns: 1fr; }
+      .contact-form .form-wide, .form-note { grid-column: auto; }
+      .footer-grid { flex-direction: column; gap: 16px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-tape" id="scrollTape"></div>
+
+  <header class="header">
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-mark">M</span>
+        <span class="brand-name">
+          <strong>MAGINOO</strong>
+          <span>TAILORS</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#services">Craft</a>
+        <a href="#founder">The Tailor</a>
+        <a href="#heritage">Heritage</a>
+        <a href="#process">Process</a>
+        <a href="#katha">Footwear</a>
+      </nav>
+      <a href="#contact" class="nav-cta">Private fitting</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Bespoke Menswear &amp; Filipino Formalwear</p>
+          <h1>Honoring Tradition.<br><span class="display-italic">Tailored for Today.</span></h1>
+          <p class="hero-lead">True bespoke suits, hand-finished Barong Tagalogs, and handcrafted leather footwear in Pasig City.</p>
+          <div class="hero-actions">
+            <a href="#contact" class="button">Book a Private Fitting</a>
+            <a href="#services" class="button outline">Explore Our Craft</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="images/suit-1.jpg" alt="Three clients wearing tailored suits">
+        <img class="hero-detail" src="images/barong-15.jpg" alt="Embroidered Barong Tagalog detail">
+      </div>
+    </section>
+
+    <section class="manifesto" id="story">
+      <div class="container manifesto-grid">
+        <div>
+          <p class="eyebrow">01 / Philosophy</p>
+          <h2>No rentals.<br><span class="display-italic">Strictly</span> bespoke.</h2>
+        </div>
+        <div class="manifesto-copy">
+          <p>At Maginoo Tailors, every garment begins as a blank bolt of cloth cut specifically for your posture, proportion, and occasion. We do not carry ready-to-wear racks or offer garment rentals.</p>
+          <p>From structured wool and linen suits for grooms to intricate pi&ntilde;a callado barongs and handcrafted Marikina leather footwear, our Santolan atelier dresses men, women, and kids with enduring Filipino craftsmanship.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" style="color: var(--gold);">02 / Atelier Offerings</p>
+            <h2>Tailored for every <span class="display-italic">milestone.</span></h2>
+          </div>
+          <p>Made one client at a time in Santolan, with personal consultation, thoughtful materials, and a fit shaped around you.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service">
+            <div class="service-art"><img src="images/suit-40.jpg" alt="Bespoke suit tailored for a formal occasion"></div>
+            <div class="service-copy">
+              <span class="service-number">01 / BESPOKE MENSWEAR</span>
+              <h3>Bespoke Suits &amp; Tuxedos</h3>
+              <p>Custom-made suits, double-breasted jackets, and tuxedos built from scratch—no rentals or off-the-rack compromises.</p>
+            </div>
+          </article>
+          <article class="service">
+            <div class="service-art"><img src="images/barong-14.jpg" alt="Hand-embroidered Barong Tagalog"></div>
+            <div class="service-copy">
+              <span class="service-number">02 / FILIPINO FORMALWEAR</span>
+              <h3>Barong Tagalogs</h3>
+              <p>Hand-embroidered callado Barong Tagalogs, pi&ntilde;a barongs, modern coat barongs, and bolero barongs for meaningful occasions.</p>
+            </div>
+          </article>
+          <article class="service">
+            <div class="service-art"><img src="images/shoes-2.jpg" alt="Handcrafted genuine leather footwear"></div>
+            <div class="service-copy">
+              <span class="service-number">03 / MARIKINA-MADE</span>
+              <h3>Handcrafted Footwear</h3>
+              <p>Genuine leather dress shoes and mules, made with local shoemakers through <a href="https://www.instagram.com/kathabymaginoo/" target="_blank" rel="noopener">@kathabymaginoo</a>.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="founder" id="founder">
+      <div class="container founder-grid">
+        <div class="founder-art">
+          <img src="images/tailor.jpg" alt="Yohan Janeo, founder and tailor of Maginoo Tailors">
+        </div>
+        <div class="founder-copy">
+          <p class="eyebrow">03 / The hands behind the craft</p>
+          <h2>Meet the Tailor:<br><span class="display-italic">Juan Benjamin “Yohan” Janeo</span></h2>
+          <p>Craftsmanship runs deep in the Janeo family. Before founding Maginoo Tailors, Juan Benjamin Janeo—affectionately known to clients and friends as Yohan or Jabby—grew up surrounded by the art of local manufacturing. His family were the founders behind Janylin Shoes, a beloved homegrown footwear brand that began as a home-based workshop in Pasig. Carrying forward that same dedication to handmade Filipino quality, Yohan established Maginoo Tailors in Santolan, Pasig City with a clear vision: to honor traditional craftsmanship while dressing the modern Filipino gentleman. Rejecting the compromises of off-the-rack and rental wear, Yohan focuses exclusively on true bespoke tailoring—alongside handcrafted leather footwear that nods to his family’s roots.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="heritage" id="heritage">
+      <div class="container heritage-grid">
+        <div>
+          <p class="eyebrow">04 / A legacy made by hand</p>
+          <h2>Rooted in <span class="display-italic">Filipino Craftsmanship</span></h2>
+        </div>
+        <div class="heritage-copy">
+          <p>Long before the first suit was measured at Maginoo Tailors, a love for local, handmade craft was already woven into the Janeo family’s story. Growing up in Pasig City, founder Juan Benjamin “Yohan” Janeo witnessed firsthand the dedication required to build something lasting from the ground up. His parents founded Janylin Shoes as a humble, home-based shoemaking workshop in Pasig—a venture that grew through sheer grit, skill, and pride in Filipino workmanship into a household name. Maginoo Tailors was born from that same spirit. While Yohan’s canvas shifted from footwear to fine menswear and traditional Filipino formalwear, the core philosophy remained unchanged: true quality cannot be rushed or mass-produced.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lookbook" id="lookbook">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">05 / Selected Works</p>
+            <h2>The <span class="display-italic">lookbook.</span></h2>
+          </div>
+          <p>Filter by garment category or click any piece to inspect the cut, drape, and embroidery details.</p>
+        </div>
+
+        <div class="filters" role="tablist" aria-label="Lookbook categories">
+          <button class="filter active" data-filter="all">All</button>
+          <button class="filter" data-filter="suits">Suits</button>
+          <button class="filter" data-filter="barong">Barong</button>
+          <button class="filter" data-filter="cloth">Cloth &amp; Footwear</button>
+          <button class="filter" data-filter="testimonial">Testimonials</button>
+        </div>
+
+        <div class="gallery slideshow" id="gallery">
+          <button class="work current-slide" data-category="suits" data-title="Double-Breasted Wool Suit">
+            <div class="work-art">
+              <img src="images/suit-1.jpg" alt="Double-Breasted Wool Suit" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="work-fallback" style="display:none;">Upload <code>images/suit-1.jpg</code></div>
+            </div>
+            <div class="work-caption">
+              <h3>Double-Breasted Suit</h3>
+              <span>Suits</span>
+            </div>
+          </button>
+
+          <button class="work" data-category="barong" data-title="Pi&ntilde;a Callado Barong Tagalog">
+            <div class="work-art">
+              <img src="images/barong-1.jpg" alt="Pi&ntilde;a Callado Barong Tagalog" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="work-fallback" style="display:none;">Upload <code>images/barong-1.jpg</code></div>
+            </div>
+            <div class="work-caption">
+              <h3>Pi&ntilde;a Callado Barong</h3>
+              <span>Barong</span>
+            </div>
+          </button>
+
+          <button class="work" data-category="suits" data-title="Classic Groom Tuxedo">
+            <div class="work-art">
+              <img src="images/suit-40.jpg" alt="Classic Groom Tuxedo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="work-fallback" style="display:none;">Upload <code>images/suit-40.jpg</code></div>
+            </div>
+            <div class="work-caption">
+              <h3>Classic Groom Tuxedo</h3>
+              <span>Suits</span>
+            </div>
+          </button>
+
+          <button class="work" data-category="barong" data-title="Modern Coat Barong">
+            <div class="work-art">
+              <img src="images/barong-2.jpg" alt="Modern Coat Barong" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="work-fallback" style="display:none;">Upload <code>images/barong-2.jpg</code></div>
+            </div>
+            <div class="work-caption">
+              <h3>Modern Coat Barong</h3>
+              <span>Barong</span>
+            </div>
+          </button>
+
+          <button class="work" data-category="cloth" data-title="Marikina Leather Dress Shoes (@kathabymaginoo)">
+            <div class="work-art">
+              <img src="images/shoes-1.jpg" alt="Marikina Leather Dress Shoes" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="work-fallback" style="display:none;">Upload <code>images/shoes-1.jpg</code></div>
+            </div>
+            <div class="work-caption">
+              <h3>Marikina Leather Shoes</h3>
+              <span>Cloth &amp; Footwear</span>
+            </div>
+          </button>
+
+          <button class="work" data-category="cloth" data-title="Linen &amp; Wool Swatch Selection">
+            <div class="work-art">
+              <img src="images/cloth-1.jpg" alt="Linen and Wool Swatch Selection" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="work-fallback" style="display:none;">Upload <code>images/cloth-1.jpg</code></div>
+            </div>
+            <div class="work-caption">
+              <h3>Fabric Swatch Library</h3>
+              <span>Cloth &amp; Footwear</span>
+            </div>
+          </button>
+
+        </div>
+        <div class="lookbook-controls active" id="lookbookControls" role="group" aria-label="Lookbook slideshow controls">
+          <button type="button" id="lookbookPrevious" aria-label="Previous lookbook image">Previous</button>
+          <span class="lookbook-status" id="lookbookStatus" aria-live="polite"></span>
+          <button type="button" id="lookbookNext" aria-label="Next lookbook image">Next</button>
+          <button type="button" id="lookbookToggle" aria-pressed="false">Pause slideshow</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="katha" id="katha">
+      <div class="container">
+        <div class="katha-story">
+          <div class="katha-copy">
+            <p class="eyebrow">KATHA BY MAGINOO</p>
+            <h2>Complete Your Ensemble <span class="display-italic">From the Ground Up</span></h2>
+            <p>Every bespoke suit or Barong deserves footwear with the same intention. Katha By Maginoo creates handcrafted genuine-leather shoes made to order with sizing tailored around you, carrying forward the proud Marikina shoemaking heritage.</p>
+          </div>
+          <div class="katha-art" aria-label="Katha By Maginoo leather footwear">
+            <img class="katha-art-main" src="images/shoes-2.jpg" alt="Marikina-made leather Oxford shoes">
+            <img class="katha-art-detail" src="images/footwear-craft-1.jpg" alt="Handcrafted leather footwear detail">
+          </div>
+        </div>
+
+        <div class="katha-styles-head">
+          <h3>Signature <span class="display-italic">styles.</span></h3>
+          <p>Classic profiles, considered proportions, and genuine leather crafted for occasions that call for your best.</p>
+        </div>
+
+        <div class="katha-grid">
+          <article class="katha-card">
+            <div class="katha-card-art">
+              <img class="katha-primary" src="images/shoes-2.jpg" alt="Katha By Maginoo handmade leather Oxford shoes">
+            </div>
+            <div class="katha-card-copy">
+              <h3>The Classic Oxford</h3>
+              <p>Polished genuine leather, structured closes, and a timeless closed-lacing profile for tailored suits and formal ceremonies.</p>
+              <a class="katha-link" href="#contact">Inquire / Customize &nbsp;→</a>
+            </div>
+          </article>
+
+          <article class="katha-card">
+            <div class="katha-card-art">
+              <img class="katha-primary" src="images/shoes-1.jpg" alt="Katha By Maginoo penny loafer mules">
+            </div>
+            <div class="katha-card-copy">
+              <h3>Penny Loafer Mules</h3>
+              <p>Relaxed yet refined slip-on silhouettes finished in supple leather, ideal for celebrations, travel, and elevated occasions.</p>
+              <a class="katha-link" href="#contact">Inquire / Customize &nbsp;→</a>
+            </div>
+          </article>
+
+          <article class="katha-card">
+            <div class="katha-card-art">
+              <img class="katha-primary" src="images/footwear-craft-1.jpg" alt="Handcrafted ceremonial leather dress shoes">
+            </div>
+            <div class="katha-card-copy">
+              <h3>Ceremonial Dress Shoes</h3>
+              <p>Made-to-order finish, leather construction, and formal detailing balanced for weddings, graduations, and milestones.</p>
+              <a class="katha-link" href="#contact">Inquire / Customize &nbsp;→</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="katha-callout">
+          <p><strong>Plan the complete look.</strong> Pair your fitting with made-to-order footwear and let our atelier coordinate proportions, leather, and occasion.</p>
+          <a class="button" href="#contact">Include Footwear in Your Fitting</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="process" id="process">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">06 / The Bespoke Process</p>
+            <h2>Five steps to a <span class="display-italic">proper fit.</span></h2>
+          </div>
+          <p>Every garment is shaped around you, patiently made, and refined in person at our Pasig atelier.</p>
+        </div>
+        <div class="process-grid">
+          <div class="step">
+            <div class="step-number">01</div>
+            <h3>Private Consultation</h3>
+            <p>Meet one-on-one with Yohan at the Pasig atelier to discuss your event and select fine suitings, linens, silks, or pi&ntilde;a fabrics.</p>
+          </div>
+          <div class="step">
+            <div class="step-number">02</div>
+            <h3>Precision Measuring</h3>
+            <p>Detailed anatomical measurements account for posture, shoulder slope, and natural movement.</p>
+          </div>
+          <div class="step">
+            <div class="step-number">03</div>
+            <h3>Pattern &amp; Construction</h3>
+            <p>Your individual paper pattern is drafted by hand and assembled by skilled artisans.</p>
+          </div>
+          <div class="step">
+            <div class="step-number">04</div>
+            <h3>Basted Fittings</h3>
+            <p>In-person fittings let Yohan inspect every line and seam, refining the garment for a graceful drape.</p>
+          </div>
+          <div class="step">
+            <div class="step-number">05</div>
+            <h3>Final Handover</h3>
+            <p>Pressed, carefully inspected, and ready for your milestone occasion.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="container faq-grid">
+        <div>
+          <p class="eyebrow">07 / Questions</p>
+          <h2>Common <span class="display-italic">inquiries.</span></h2>
+        </div>
+        <div>
+          <div class="faq-item open">
+            <button class="faq-trigger" aria-expanded="true">
+              <span>Do you offer suit or barong rentals?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>No. Maginoo Tailors is strictly a bespoke and made-to-measure atelier. Every suit, barong, and pair of shoes is custom-made for its owner, and we do not keep ready-to-wear stock or rental pieces.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>How do I book an appointment?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>All studio visits are by appointment between 8:00 AM and 5:00 PM. Send us a direct message on Facebook (Maginoo Tailors) or Instagram (@maginootailors) with your target event date and preferred schedule.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>Do you tailor for women and kids?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes. We craft custom-tailored suits, barongs, boleros, and formal wear for men, women, and children—ideal for weddings, graduations, and family milestones.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>How early should I order before my event?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>We recommend booking your initial consultation at least 4 to 8 weeks before your event, especially for wedding entourages or intricate hand-embroidered pi&ntilde;a callado barongs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <p class="eyebrow" style="color: var(--gold);">08 / Appointment &amp; Contact</p>
+          <h2>Begin your <span class="display-italic">commission.</span></h2>
+          <p style="color: rgba(248,245,240,.72); line-height: 1.7; max-width: 44ch; margin-top: 18px;">
+            Fittings and consultations are strictly by appointment. Tell us a little about your occasion and we’ll help you plan the next step.
+          </p>
+          <div class="contact-details">
+            <div>
+              <strong>Visit the Atelier</strong>
+              <p>90 Evangelista St,<br>Santolan, Pasig City,<br>Metro Manila</p>
+            </div>
+            <div>
+              <strong>Connect Directly</strong>
+              <p>
+                <a href="https://www.facebook.com/MaginooTailors/" target="_blank" rel="noopener">Facebook: Maginoo Tailors</a><br>
+                <a href="https://www.instagram.com/maginootailors/" target="_blank" rel="noopener">Instagram: @maginootailors</a>
+              </p>
+            </div>
+          </div>
+        </div>
+        <form class="contact-form" id="inquiryForm">
+          <label>
+            Name
+            <input name="name" autocomplete="name" placeholder="Your name" required>
+          </label>
+          <label>
+            Email or phone
+            <input name="contact" autocomplete="on" placeholder="How can we reach you?" required>
+          </label>
+          <label>
+            Garment needed
+            <select name="garment" required>
+              <option value="" selected disabled>Select a service</option>
+              <option>Bespoke suit or tuxedo</option>
+              <option>Barong Tagalog or formalwear</option>
+              <option>Handcrafted footwear</option>
+              <option>Ensemble / wedding party</option>
+            </select>
+          </label>
+          <label>
+            Target event date
+            <input type="date" name="eventDate" required>
+          </label>
+          <button class="button form-wide" type="submit">Prepare Your Inquiry</button>
+          <p class="form-note">Your email app will open with your inquiry details ready. Add the atelier’s email address before sending, or contact us directly through Facebook or Instagram.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <span>&copy; <span id="year"></span> Maginoo Tailors. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/maginootailors/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/MaginooTailors/" target="_blank" rel="noopener">Facebook</a>
+        <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Lookbook preview">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="">
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <script>
+    // Dynamic copyright year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Tailor's tape scroll progress indicator
+    const scrollTape = document.getElementById('scrollTape');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      scrollTape.style.width = progress + '%';
+    }, { passive: true });
+
+    const addedLookbookItems = [
+      ...Array.from({ length: 19 }, (_, index) => [`images/suit-${index + 35}.jpg`, 'suits', `Bespoke Suit ${String(index + 1).padStart(2, '0')}`]),
+      ...Array.from({ length: 5 }, (_, index) => [`images/barong-${index + 13}.jpg`, 'barong', `Barong Tagalog ${String(index + 1).padStart(2, '0')}`]),
+      ['images/testimonial-27.jpg', 'testimonial', 'Yno Arcega testimonial'],
+      ['images/testimonial-33.jpg', 'testimonial', 'Timmy Ang testimonial'],
+      ['images/testimonial-36.jpg', 'testimonial', 'Mako Tuaño testimonial'],
+      ['images/testimonial-38.jpg', 'testimonial', 'Martin Estiva testimonial'],
+      ['images/shoes-2.jpg', 'cloth', 'Marikina Leather Footwear'],
+      ['images/footwear-craft-1.jpg', 'cloth', 'Handcrafted Leather Detail']
+    ];
+    const gallery = document.getElementById('gallery');
+    addedLookbookItems.forEach(([src, category, title]) => {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'work';
+      item.dataset.category = category;
+      item.dataset.title = title;
+
+      const art = document.createElement('div');
+      art.className = 'work-art';
+      const image = document.createElement('img');
+      image.src = src;
+      image.alt = title;
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      const fallback = document.createElement('div');
+      fallback.className = 'work-fallback';
+      fallback.textContent = 'Image unavailable';
+      fallback.hidden = true;
+      image.addEventListener('error', () => {
+        image.hidden = true;
+        fallback.hidden = false;
+      });
+      art.append(image, fallback);
+
+      const caption = document.createElement('div');
+      caption.className = 'work-caption';
+      const heading = document.createElement('h3');
+      heading.textContent = title;
+      const categoryLabel = document.createElement('span');
+      categoryLabel.textContent = category === 'testimonial' ? 'Testimonials' : category === 'cloth' ? 'Cloth & Footwear' : category;
+      caption.append(heading, categoryLabel);
+      item.append(art, caption);
+      gallery.append(item);
+    });
+
+    // Lookbook slideshow and category filters
+    const filterButtons = document.querySelectorAll('.filter');
+    const workItems = Array.from(document.querySelectorAll('.work'));
+    const lookbookControls = document.getElementById('lookbookControls');
+    const lookbookStatus = document.getElementById('lookbookStatus');
+    const lookbookToggle = document.getElementById('lookbookToggle');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let activeCategory = 'all';
+    let currentSlideIndex = 0;
+    let slideshowPaused = prefersReducedMotion;
+    let slideshowTimer;
+
+    const showSlide = (index) => {
+      currentSlideIndex = (index + workItems.length) % workItems.length;
+      workItems.forEach((item, itemIndex) => {
+        item.classList.toggle('current-slide', itemIndex === currentSlideIndex);
+      });
+      lookbookStatus.textContent = `${currentSlideIndex + 1} / ${workItems.length}`;
+    };
+
+    const stopSlideshow = () => {
+      window.clearInterval(slideshowTimer);
+      slideshowTimer = undefined;
+    };
+
+    const startSlideshow = () => {
+      stopSlideshow();
+      if (activeCategory === 'all' && !slideshowPaused) {
+        slideshowTimer = window.setInterval(() => showSlide(currentSlideIndex + 1), 5000);
+      }
+    };
+
+    const updateSlideshowToggle = () => {
+      lookbookToggle.textContent = slideshowPaused ? 'Play slideshow' : 'Pause slideshow';
+      lookbookToggle.setAttribute('aria-pressed', String(slideshowPaused));
+    };
+
+    const setLookbookFilter = (category) => {
+      activeCategory = category;
+      const showingAll = category === 'all';
+      gallery.classList.toggle('slideshow', showingAll);
+      lookbookControls.classList.toggle('active', showingAll);
+      workItems.forEach(item => {
+        item.classList.toggle('hidden', !showingAll && item.dataset.category !== category);
+        if (!showingAll) item.classList.remove('current-slide');
+      });
+
+      if (showingAll) {
+        showSlide(currentSlideIndex);
+        startSlideshow();
+      } else {
+        stopSlideshow();
+      }
+      updateSlideshowToggle();
+    };
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        setLookbookFilter(btn.dataset.filter);
+      });
+    });
+    document.getElementById('lookbookPrevious').addEventListener('click', () => {
+      showSlide(currentSlideIndex - 1);
+      startSlideshow();
+    });
+    document.getElementById('lookbookNext').addEventListener('click', () => {
+      showSlide(currentSlideIndex + 1);
+      startSlideshow();
+    });
+    lookbookToggle.addEventListener('click', () => {
+      slideshowPaused = !slideshowPaused;
+      updateSlideshowToggle();
+      startSlideshow();
+    });
+    setLookbookFilter('all');
+
+    // Lightbox preview
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    document.getElementById('inquiryForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const inquiry = new FormData(event.currentTarget);
+      const message = [
+        `Name: ${inquiry.get('name')}`,
+        `Email or phone: ${inquiry.get('contact')}`,
+        `Garment needed: ${inquiry.get('garment')}`,
+        `Target event date: ${inquiry.get('eventDate')}`
+      ].join('\n');
+      window.location.href = `mailto:?subject=${encodeURIComponent('Maginoo Tailors fitting inquiry')}&body=${encodeURIComponent(message)}`;
+    });
+
+    workItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const img = item.querySelector('img');
+        if (img && !img.hidden && img.style.display !== 'none' && img.src) {
+          lightboxImg.src = img.src;
+          lightboxImg.alt = item.dataset.title || '';
+          lightboxCaption.textContent = item.dataset.title || '';
+          lightbox.classList.add('open');
+        }
+      });
+    });
+
+    const closeLightbox = () => lightbox.classList.remove('open');
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.parentElement;
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => {
+          i.classList.remove('open');
+          i.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.classList.add('open');
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
