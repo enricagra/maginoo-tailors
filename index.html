@@ -68,16 +68,8 @@
       backdrop-filter: blur(14px);
     }
     .nav { height: 100%; display: flex; align-items: center; justify-content: space-between; }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-mark {
-      width: 42px; height: 42px; border-radius: 50%;
-      display: grid; place-items: center;
-      background: var(--ink); color: var(--paper);
-      font-family: Georgia, "Times New Roman", serif; font-size: 1.35rem;
-    }
-    .brand-name { display: flex; flex-direction: column; line-height: 1; }
-    .brand-name strong { font-size: 1rem; letter-spacing: .26em; }
-    .brand-name span { margin-top: 5px; color: var(--muted); font-size: .58rem; letter-spacing: .38em; }
+    .brand { display: flex; align-items: center; }
+    .brand-logo { display: block; width: 68px; height: 68px; }
     .nav-links { display: flex; gap: 28px; font-size: .86rem; }
     .nav-links a:hover { color: var(--gold); }
     .nav-cta, .button {
@@ -375,11 +367,7 @@
   <header class="header">
     <div class="container nav">
       <a href="#" class="brand">
-        <span class="brand-mark">M</span>
-        <span class="brand-name">
-          <strong>MAGINOO</strong>
-          <span>TAILORS</span>
-        </span>
+        <img class="brand-logo" src="images/maginoo-logo.png" alt="Maginoo Tailors" width="68" height="68">
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#services">Craft</a>
