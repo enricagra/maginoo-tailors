@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <circle cx="256" cy="256" r="248" fill="#fff" stroke="#dedede" stroke-width="3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+  <circle cx="256" cy="256" r="248" fill="#fff" stroke="#d8d5ce" stroke-width="6"/>
   <text x="256" y="246" fill="#383838" font-family="Arial, Helvetica, sans-serif" font-size="76" font-weight="400" text-anchor="middle" textLength="430" lengthAdjust="spacingAndGlyphs">MAGINOO</text>
-  <path d="M92 314h328M92 365h328" fill="none" stroke="#999" stroke-width="3"/>
-  <text x="256" y="352" fill="#383838" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" letter-spacing="8" text-anchor="middle" textLength="150" lengthAdjust="spacingAndGlyphs">TAILORS</text>
+  <path d="M92 314h328M92 365h328" fill="none" stroke="#858585" stroke-width="5"/>
+  <text x="256" y="352" fill="#383838" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="600" letter-spacing="6" text-anchor="middle" textLength="165" lengthAdjust="spacingAndGlyphs">TAILORS</text>
 </svg>
